@@ -7,7 +7,7 @@ import {
   MailIcon,
   WhatsAppIcon,
 } from "@/components/Icons";
-import { navLinks, services, site } from "@/lib/site";
+import { navLinks, services, site, whatsappLink } from "@/lib/site";
 
 const socialLinks = [
   { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
@@ -16,9 +16,7 @@ const socialLinks = [
 ];
 
 export function Footer() {
-  const whatsappHref = site.whatsappNumber
-    ? `https://wa.me/${site.whatsappNumber}`
-    : null;
+  const whatsappHref = whatsappLink();
 
   return (
     <footer className="border-t border-white/10 bg-navy-950 text-slate-300">
@@ -43,17 +41,15 @@ export function Footer() {
                   <Icon className="h-4 w-4" />
                 </a>
               ))}
-              {whatsappHref ? (
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Message Tolvex Digital on WhatsApp"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10 hover:text-white motion-reduce:hover:translate-y-0"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                </a>
-              ) : null}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Message Tolvex Digital on WhatsApp"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10 hover:text-white motion-reduce:hover:translate-y-0"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+              </a>
             </div>
             <p className="mt-3 text-xs text-slate-500">{site.socials.handle}</p>
           </div>
@@ -86,13 +82,24 @@ export function Footer() {
 
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider text-white">Get In Touch</h2>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-blue-300"
-            >
-              <MailIcon className="h-4 w-4 text-blue-300" />
-              {site.email}
-            </a>
+            <div className="mt-5 space-y-3">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-emerald-300"
+              >
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                WhatsApp: {site.whatsappDisplay}
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                className="flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-blue-300"
+              >
+                <MailIcon className="h-4 w-4 text-blue-300" />
+                Gmail: {site.email}
+              </a>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-slate-400">
               Serving businesses across the United Kingdom.
             </p>

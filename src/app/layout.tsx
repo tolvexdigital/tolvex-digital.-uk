@@ -74,6 +74,7 @@ const structuredData = {
   name: site.name,
   url: site.url,
   email: site.email,
+  telephone: site.whatsappDisplay,
   description,
   areaServed: { "@type": "Country", name: "United Kingdom" },
   serviceType: [

@@ -36,28 +36,22 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Because all pages are statically generated, there are no server costs or runtime APIs to maintain.
 
-## Contact form setup (optional but recommended)
+## Contact & messaging options
 
-The enquiry form is front-end ready and works in two ways:
+Messaging works without any backend or API keys. Visitors always get two clear options — **1. WhatsApp** and **2. Gmail**:
 
-1. **Web3Forms (recommended):** Create a free access key at [web3forms.com](https://web3forms.com/), add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to `.env.local` locally and to Vercel Environment Variables, then redeploy. Enquiries arrive in `tolvexdigital@gmail.com` without a backend.
-2. **No key configured:** The form safely opens the visitor's email client with a prefilled email to `tolvexdigital@gmail.com`.
+- **Direct cards (contact section, FAQ, footer):** WhatsApp opens `wa.me/923258899892` (`+92 325 8899892` by default) and Gmail opens a prefilled Gmail compose window to `tolvexdigital@gmail.com` (with a `mailto:` fallback for other mail apps).
+- **Enquiry form:** Visitors fill in their details once and then click either **Send via WhatsApp** or **Send via Gmail** — both open a new tab with the message prefilled.
 
-Copy `.env.example` to `.env.local` to configure locally:
+### Changing the WhatsApp number
 
-```bash
-cp .env.example .env.local
-```
-
-### WhatsApp option
-
-Set `NEXT_PUBLIC_WHATSAPP_NUMBER` to your UK WhatsApp number in international format **without `+` or spaces** (for example `447700900000`). The WhatsApp links in the contact section and footer appear automatically once set. No fake number is published by default.
+By default the site uses `+92 325 8899892` (`923258899892`). To override it without editing code, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WHATSAPP_NUMBER` in international format **without `+` or spaces** (and add the same variable in Vercel Environment Variables if hosting on Vercel). To change the display label or email address, edit `src/lib/site.ts`.
 
 ## Customising content
 
 All site copy, services, projects and FAQs live in **`src/lib/site.ts`** — no need to touch component files. The quote-based site intentionally displays no price packages; animations are defined in `src/app/globals.css` and respect `prefers-reduced-motion`.
 
-- **Portfolio:** `The Professional School` (`https://theprofessionalschool.online`) links directly to its live site. The other two showcase cards open an in-page preview. When you have real live URLs, add a `liveUrl` field to those entries in `projects` and they will link out automatically. Replace the CSS mockups in `src/components/ProjectMockup.tsx` with real screenshots via `next/image` when available.
+- **Portfolio:** `The Professionals' School & Academy` (`https://www.theprofessionalschool.online/`) links directly to its live site. The other two showcase cards open an in-page preview. When you have real live URLs, add a `liveUrl` field to those entries in `projects` and they will link out automatically. Replace the CSS mockups in `src/components/ProjectMockup.tsx` with real screenshots via `next/image` when available.
 - **Social links:** Update `site.socials` in `src/lib/site.ts` if any `@tolvexdigital` profile URL differs.
 - **SEO:** Default title, description, Open Graph and Twitter metadata are in `src/app/layout.tsx`; `robots.ts`, `sitemap.ts` and `icon.svg` are included. Update `site.url` if the domain changes.
 - **Legal pages:** `/privacy-policy` and `/terms-of-service` are included as UK-oriented starting templates. Have them reviewed by a qualified professional before launch, especially if you enable analytics or third-party form processing.

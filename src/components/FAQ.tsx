@@ -1,8 +1,7 @@
-import Link from "next/link";
-import { MailIcon } from "@/components/Icons";
+import { MailIcon, WhatsAppIcon } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { faqs, site } from "@/lib/site";
+import { faqs, gmailLink, site, whatsappLink } from "@/lib/site";
 
 export function FAQ() {
   return (
@@ -20,20 +19,43 @@ export function FAQ() {
             description="Here is what UK business owners most often ask about working with us. Still unsure? Send us a message and we will be happy to help."
           />
 
-          <Link
-            href={`mailto:${site.email}`}
-            className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-offwhite px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-md motion-reduce:hover:translate-y-0"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-accent-dark">
-              <MailIcon className="h-5 w-5" />
-            </span>
-            <span>
-              <span className="block text-xs font-medium text-slate-500">Another question?</span>
-              <span className="block break-all text-sm font-semibold text-navy-900 sm:break-normal">
-                {site.email}
-              </span>
-            </span>
-          </Link>
+          <div className="mt-8 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Another question? Message us:
+            </p>
+            <div className="flex flex-col items-start gap-2.5">
+              <a
+                href={whatsappLink("Hi Tolvex Digital, I have a quick question before starting.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md motion-reduce:hover:translate-y-0"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-[#06291a]">
+                  <WhatsAppIcon className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs font-medium text-slate-500">1. WhatsApp</span>
+                  <span className="block text-sm font-bold text-navy-900">{site.whatsappDisplay}</span>
+                </span>
+              </a>
+              <a
+                href={gmailLink("Question for Tolvex Digital")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-offwhite px-4 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-md motion-reduce:hover:translate-y-0"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-accent-dark">
+                  <MailIcon className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs font-medium text-slate-500">2. Gmail</span>
+                  <span className="block break-all text-sm font-semibold text-navy-900 sm:break-normal">
+                    {site.email}
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
         </Reveal>
 
         <div className="space-y-3.5">

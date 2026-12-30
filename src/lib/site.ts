@@ -8,8 +8,9 @@ export const site = {
   domain: "tolvexdigital.online",
   url: "https://tolvexdigital.online",
   email: "tolvexdigital@gmail.com",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "",
-  web3FormsKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "",
+  whatsappNumber:
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "923258899892",
+  whatsappDisplay: "+92 325 8899892",
   socials: {
     instagram: "https://www.instagram.com/tolvexdigital",
     facebook: "https://www.facebook.com/tolvexdigital",
@@ -17,6 +18,22 @@ export const site = {
     handle: "@tolvexdigital",
   },
 } as const;
+
+/** WhatsApp chat link with a prefilled message. */
+export function whatsappLink(
+  message = "Hi Tolvex Digital, I'd like to discuss a website or digital marketing project."
+): string {
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** Gmail web compose link (works in the browser without a desktop mail app). */
+export function gmailLink(
+  subject = "Website enquiry — Tolvex Digital",
+  body = ""
+): string {
+  const base = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}&su=${encodeURIComponent(subject)}`;
+  return body ? `${base}&body=${encodeURIComponent(body)}` : base;
+}
 
 export const navLinks = [
   { label: "Services", href: "#services" },
